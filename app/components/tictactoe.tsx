@@ -4,8 +4,8 @@ import { useBoardStore } from "../stores/board";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
-export default function TicTacToe() {  
-  const { board, addPiece, resetBoard, winner } = useBoardStore();
+export default function Home() {  
+  const { board, addPiece, resetBoard, winner, isDraw } = useBoardStore();
   const [xTurn, setXTurn] = useState(true);
   const currentPlayer = xTurn;
 
@@ -14,19 +14,14 @@ export default function TicTacToe() {
       <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
         <div className="flex flex-col items-center justify-center">
           <h1 className="text-2xl font-bold">Tic Tac Toe</h1>
-          {winner ? (
-            <p className="text-xl font-bold text-green-600">Player {winner} Wins!</p>
-          ) : (
-            <p> Player {xTurn ? "X" : "O"} Turn</p>
-          )}
 
-<Card className="p-8 shadow-xl">
+        <Card className="p-8 shadow-xl">
         <div className="space-y-6">
           {/* Player indicators */}
           <div className="flex items-center justify-center gap-6">
             <div
               className={`flex items-center gap-3 rounded-xl px-6 py-3 transition-all ${
-                currentPlayer === true && !winner ? "bg-primary scale-105 shadow-lg" : "bg-muted"
+                currentPlayer === true && !winner && !isDraw ? "bg-primary scale-105 shadow-lg" : "bg-muted"
               }`}
             >
               <div
@@ -47,7 +42,7 @@ export default function TicTacToe() {
 
             <div
               className={`flex items-center gap-3 rounded-xl px-6 py-3 transition-all ${
-                currentPlayer === false && !winner ? "bg-secondary scale-105 shadow-lg" : "bg-muted"
+                currentPlayer === false && !winner && !isDraw ? "bg-secondary scale-105 shadow-lg" : "bg-muted"
               }`}
             >
               <div
@@ -73,14 +68,23 @@ export default function TicTacToe() {
               <button 
                 key={index}
                 onClick={() => {
-                  if (piece !== "" || winner) return;
+                  if (piece !== "" || winner || isDraw) return;
                   
                   const currentPiece = xTurn ? "X" : "O";
                   addPiece(currentPiece, index);
                   setXTurn((prev) => !prev);
                 }}
-                className="border border-gray-300 p-4 text-center hover:bg-gray-100"
-                disabled={piece !== "" || winner !== null}
+                className={`aspect-square flex items-center justify-center text-6xl font-bold rounded-xl transition-all hover:scale-105 active:scale-95 ${
+                  piece === "X"
+                    ? "bg-primary text-primary-foreground shadow-md"
+                    : piece === "O"
+                      ? "bg-secondary text-secondary-foreground shadow-md"
+                      : "bg-accent hover:bg-accent/80 text-accent-foreground"
+                } ${!piece && !winner && !isDraw ? "cursor-pointer" : "cursor-not-allowed opacity-80"}
+                disabled={piece !== "" || winner !== null || isDraw
+
+                }`
+              }
               >
                 {piece || ""}
               </button>
@@ -88,13 +92,13 @@ export default function TicTacToe() {
           </div>
 
           {/* Game status */}
-          {winner && (
+          {(winner || isDraw) && (
             <div className="text-center space-y-4 animate-in fade-in zoom-in duration-300">
               <div className="text-2xl font-bold">
                 {winner ? (
                   <span className={winner === "X" ? "text-primary" : "text-secondary"}>{winner} Wins! 🎉</span>
                 ) : (
-                  <span className="text-muted-foreground">{"It's a Draw!"}</span>
+                  <span className="text-orange-600">It's a Draw! 🤝</span>
                 )}
               </div>
               <Button onClick={() => {

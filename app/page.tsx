@@ -26,7 +26,7 @@ export default function Home() {
             >
               <div
                 className={`text-3xl font-bold ${
-                  currentPlayer === false && !winner ? "text-primary-foreground" : "text-primary"
+                  currentPlayer === true && !winner ? "text-primary-foreground" : "text-primary"
                 }`}
               >
                 X
@@ -47,7 +47,7 @@ export default function Home() {
             >
               <div
                 className={`text-3xl font-bold ${
-                  currentPlayer === true && !winner ? "text-secondary-foreground" : "text-secondary"
+                  currentPlayer === false && !winner ? "text-secondary-foreground" : "text-secondary"
                 }`}
               >
                 O
